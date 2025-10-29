@@ -14,7 +14,7 @@ class Add extends StatefulWidget {
 }
 
 class _AddState extends State<Add> {
-  final url = '192.168.1.112:3000';
+  final url = 
   bool isWaiting = false;
   final tcItem = TextEditingController();
   final tcPaid = TextEditingController();
@@ -35,7 +35,7 @@ class _AddState extends State<Add> {
 
     // get token from local storage
     final storage = await SharedPreferences.getInstance();
-    String? token = storage.getString('token');
+    String? token = 
     if (token == null) {
       if (!mounted) return;
       // return to login page
@@ -46,10 +46,10 @@ class _AddState extends State<Add> {
       return;
     }
     // decode token to get user info
-    final user = jsonDecode(token);
+    final user = 
 
     try {
-      Uri uri = Uri.http(url, '/api/user/expense');
+      Uri uri = Uri.http(url, 
       Map expense = {
         'uid': user['uid'],
         'item': tcItem.text.trim(),
@@ -97,7 +97,7 @@ class _AddState extends State<Add> {
         child: Column(
           children: [
             TextField(
-              controller: tcItem,
+              controller: 
               decoration: InputDecoration(
                 border: const OutlineInputBorder(),
                 labelText: 'Item',
@@ -111,7 +111,7 @@ class _AddState extends State<Add> {
             ),
             const SizedBox(height: 8),
             TextField(
-              controller: tcPaid,
+              controller: 
               decoration: InputDecoration(
                 border: const OutlineInputBorder(),
                 labelText: 'Paid',
@@ -127,7 +127,7 @@ class _AddState extends State<Add> {
             isWaiting
                 ? const CircularProgressIndicator()
                 : FilledButton(
-                    onPressed: addExpense,
+                    onPressed: 
                     child: const Text('Save'),
                   ),
           ],

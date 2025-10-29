@@ -1,3 +1,5 @@
+// For gerneral users
+// Show all expenses of the user
 import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
@@ -15,7 +17,7 @@ class Expense extends StatefulWidget {
 }
 
 class _ExpenseState extends State<Expense> {
-  final url = '192.168.1.112:3000';
+  final url = 
   bool isWaiting = false;
   String uname = '';
   int uid = 0;
@@ -33,7 +35,7 @@ class _ExpenseState extends State<Expense> {
   void getExpenses() async {
     // get token from local storage
     final storage = await SharedPreferences.getInstance();
-    String? token = storage.getString('token');
+    String? token = 
     if (token == null) {
       if (!mounted) return;
       // return to login page
@@ -53,7 +55,7 @@ class _ExpenseState extends State<Expense> {
     });
 
     try {
-      Uri uri = Uri.http(url, '/api/user/expense/$uid');
+      Uri uri = Uri.http(url, ;
       http.Response response = await http
           .get(uri)
           .timeout(const Duration(seconds: 10));
@@ -68,11 +70,9 @@ class _ExpenseState extends State<Expense> {
       }
     } on TimeoutException catch (e) {
       debugPrint(e.message);
-      if (!mounted) return;
       popDialog('Timeout error, try again!');
     } catch (e) {
       debugPrint(e.toString());
-      if (!mounted) return;
       popDialog('Unknown error, try again!');
     } finally {
       setState(() {
@@ -89,13 +89,13 @@ class _ExpenseState extends State<Expense> {
         actions: [
           TextButton(
             onPressed: () {
-              Navigator.pop(context);
+              Navigator.
             },
             child: const Text('Cancel'),
           ),
           TextButton(
             onPressed: () {
-              Navigator.pop(context);
+              Navigator.
               deleteExpense(itemID);
             },
             child: const Text('Yes'),
@@ -111,7 +111,7 @@ class _ExpenseState extends State<Expense> {
     });
 
     try {
-      Uri uri = Uri.http(url, '/api/user/expense/$itemID');
+      Uri uri = Uri.http(url, ;
       http.Response response = await http
           .delete(uri)
           .timeout(const Duration(seconds: 10));
@@ -193,22 +193,20 @@ class _ExpenseState extends State<Expense> {
                 ).toLocal();
                 return ListTile(
                   leading: IconButton(
-                    onPressed: () => editExpense(index),
+                    onPressed: () => 
                     icon: const Icon(Icons.edit),
                   ),
-                  title: Text(
-                    '${expenses![index]['item']}: ${expenses![index]['paid']} baht',
-                  ),
-                  subtitle: Text('${dt.day}/${dt.month}/${dt.year}'),
+                  title: Text(,
+                  subtitle: Text(,
                   trailing: IconButton(
-                    onPressed: () => confirmDelete(expenses![index]['id']),
+                    onPressed: () => 
                     icon: const Icon(Icons.delete),
                   ),
                 );
               },
             ),
       floatingActionButton: FloatingActionButton(
-        onPressed: addExpense,
+        onPressed: 
         child: const Icon(Icons.add),
       ),
     );

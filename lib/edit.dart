@@ -13,7 +13,7 @@ class Edit extends StatefulWidget {
 }
 
 class _EditState extends State<Edit> {
-  final url = '192.168.1.112:3000';
+  final url = 
   bool isWaiting = false;
   final tcItem = TextEditingController();
   final tcPaid = TextEditingController();
@@ -33,7 +33,7 @@ class _EditState extends State<Edit> {
     });
 
     try {
-      Uri uri = Uri.http(url, '/api/user/expense/${widget.expense['id']}');
+      Uri uri = Uri.http(url, 
       Map updateExpense = {
         'item': tcItem.text.trim(),
         'paid': tcPaid.text.trim(),
@@ -41,7 +41,7 @@ class _EditState extends State<Edit> {
       http.Response response = await http
           .put(
             uri,
-            body: jsonEncode(updateExpense),
+            body: 
             headers: {'Content-Type': 'application/json'},
           )
           .timeout(const Duration(seconds: 10));
@@ -73,8 +73,9 @@ class _EditState extends State<Edit> {
   @override
   void initState() {
     super.initState();
-    tcItem.text = widget.expense['item'];
-    tcPaid.text = widget.expense['paid'].toString();
+    // show the selected expense
+    tcItem.text = 
+    tcPaid.text = 
   }
 
   @override
@@ -116,7 +117,7 @@ class _EditState extends State<Edit> {
             isWaiting
                 ? const CircularProgressIndicator()
                 : FilledButton(
-                    onPressed: editExpense,
+                    onPressed: 
                     child: const Text('Save'),
                   ),
           ],

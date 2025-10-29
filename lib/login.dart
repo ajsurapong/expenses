@@ -14,7 +14,7 @@ class Login extends StatefulWidget {
 }
 
 class _LoginState extends State<Login> {
-  final url = '192.168.1.112:3000';
+  final url = 
   bool isWaiting = false;
   final tcUsername = TextEditingController();
   final tcPassword = TextEditingController();
@@ -35,8 +35,8 @@ class _LoginState extends State<Login> {
     try {
       Uri uri = Uri.http(url, '/api/login');
       Map account = {
-        'username': tcUsername.text.trim(),
-        'password': tcPassword.text.trim(),
+        'username': ,
+        'password': ,
       };
       http.Response response = await http
           .post(
@@ -51,8 +51,9 @@ class _LoginState extends State<Login> {
         String token = response.body;
         // debugPrint(token);
 
+        // save token to local storage
         final storage = await SharedPreferences.getInstance();
-        await storage.setString('token', token);
+        await storage
         // decode token to get user role
         final user = jsonDecode(token);
         // debugPrint(user['role']);
@@ -61,17 +62,9 @@ class _LoginState extends State<Login> {
         if (!mounted) return;
         // navigate to admin page or user page
         if (user['role'] == 'admin') {
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(builder: (BuildContext context) => const Users()),
-          );
+          Navigator.
         } else if (user['role'] == 'user') {
-          Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(
-              builder: (BuildContext context) => const Expense(),
-            ),
-          );
+          Navigator.
         }
       } else {
         // wrong username or password
@@ -84,9 +77,7 @@ class _LoginState extends State<Login> {
       debugPrint(e.toString());
       popDialog('Unknown error, try again!');
     } finally {
-      setState(() {
-        isWaiting = false;
-      });
+      setState
     }
   }
 

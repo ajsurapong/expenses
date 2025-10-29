@@ -1,3 +1,5 @@
+// Only for admin
+// Show all users in the system
 import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
@@ -13,7 +15,7 @@ class Users extends StatefulWidget {
 }
 
 class _UsersState extends State<Users> {
-  final url = '192.168.1.112:3000';
+  final url = 
   bool isWaiting = false;
   String uname = '';
   List? users;
@@ -30,14 +32,11 @@ class _UsersState extends State<Users> {
   void getUsers() async {
     // get token from local storage
     final storage = await SharedPreferences.getInstance();
-    String? token = storage.getString('token');
+    String? token 
     if (token == null) {
       if (!mounted) return;
       // return to login page
-      Navigator.pushReplacement(
-        context,
-        MaterialPageRoute(builder: (BuildContext context) => const Login()),
-      );
+      
       return;
     }
     // decode token to get user info
@@ -45,6 +44,7 @@ class _UsersState extends State<Users> {
 
     setState(() {
       isWaiting = true;
+      // show username at the appbar
       uname = user['username'];
     });
 
@@ -56,17 +56,15 @@ class _UsersState extends State<Users> {
           .timeout(const Duration(seconds: 10));
       // check server's response
       if (response.statusCode == 200) {
-        users = jsonDecode(response.body);
+        users = 
       } else {
         popDialog(response.body);
       }
     } on TimeoutException catch (e) {
       debugPrint(e.message);
-      if (!mounted) return;
       popDialog('Timeout error, try again!');
     } catch (e) {
       debugPrint(e.toString());
-      if (!mounted) return;
       popDialog('Unknown error, try again!');
     } finally {
       setState(() {
@@ -78,7 +76,7 @@ class _UsersState extends State<Users> {
   void logout() async {
     // remove stored token
     final storage = await SharedPreferences.getInstance();
-    await storage.remove('token');
+    await storage
 
     if (!mounted) return;
     // back to login, clear all history
